@@ -18,6 +18,11 @@ export const SITE = {
   mapsEmbed:
     'https://maps.google.com/maps?q=Pondok%20Pesantren%20Sirojul%20Ulum%20As-Sarqowi%2C%20Sonokembang%2C%20Gondanglegi%2C%20Malang&t=&z=15&ie=UTF8&iwloc=&output=embed',
   pesantrenUrl: 'https://assarqowi.ponpes.id',
+  // Logo resmi yayasan (diterima 3 Des 2026, diunggah ke bucket Supabase ydis-assets).
+  logoUrl:
+    'https://cbazgmedzqmufyelnrlh.supabase.co/storage/v1/object/public/ydis-assets/logo-ydis.png',
+  // Nomor SK Kemenkumham — dari dokumen Struktur_Yayasan.docx (3 Des 2026).
+  skKemenkumham: 'AHU-0003482.AH.01.04.Tahun 2026',
   social: {
     youtube: 'https://www.youtube.com/@darulilmi_sonokembang',
     instagram: 'https://www.instagram.com/ppsirojululumassarqowi',
@@ -25,7 +30,6 @@ export const SITE = {
   },
   // Placeholder yang BELUM diketahui — jangan diisi karangan.
   placeholders: {
-    skKemenkumham: '[ISI DULU: Nomor SK Kemenkumham]',
     aktaNotaris: '[ISI DULU: Nomor Akta Notaris]',
     rekening: '[ISI DULU: Bank + nomor rekening resmi atas nama Yayasan Darul Ilmi Sonokembang]',
     qris: '[ISI DULU: unggah gambar QRIS ke public/images/qris.jpg]',

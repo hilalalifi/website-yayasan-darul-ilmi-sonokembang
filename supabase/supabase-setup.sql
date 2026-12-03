@@ -59,6 +59,7 @@ CREATE TABLE IF NOT EXISTS public.staff (
   id        bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   nama      text NOT NULL,
   jabatan   text NOT NULL,
+  kelompok  text,
   foto_url  text,
   urutan    integer,
   is_active boolean NOT NULL DEFAULT true

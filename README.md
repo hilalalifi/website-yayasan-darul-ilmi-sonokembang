@@ -65,7 +65,7 @@ website-ydis/
 ## Palet & identitas
 
 - Utama: Emerald `#065F46` · Latar: Warm Off-White `#FAF9F6` · CTA emas: `#D97706` · Teks: Slate Dark `#1E293B`
-- Logo: logo teks/SVG sederhana "YDIS" (`components/Logo.tsx`) — ganti dengan logo resmi bila sudah tersedia.
+- Logo: logo resmi yayasan (`components/Logo.tsx` memakai `SITE.logoUrl` dari bucket Supabase `ydis-assets/logo-ydis.png`).
 - Hero: gradasi emerald + pola SVG; foto `public/images/hero.jpg` dipakai otomatis bila file ada.
 
 ## Data yang belum diketahui

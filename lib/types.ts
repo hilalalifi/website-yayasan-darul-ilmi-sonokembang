@@ -23,6 +23,7 @@ export interface Staff {
   id: number;
   nama: string;
   jabatan: string;
+  kelompok: string | null;
   foto_url: string | null;
   urutan: number | null;
   is_active: boolean;

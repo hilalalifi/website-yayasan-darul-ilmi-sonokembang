@@ -46,6 +46,7 @@ export const metadata: Metadata = {
     description:
       'Mencetak Generasi Berilmu, Berakhlak Qur’ani, dan Mandiri — Pondok Pesantren Sirojul Ulum As-Sarqowi, sekolah formal, TPQ, dan Madrasah Diniyah.',
     locale: 'id_ID',
+    images: [{ url: SITE.logoUrl, alt: 'Logo Yayasan Darul Ilmi Sonokembang' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -53,6 +54,7 @@ export const metadata: Metadata = {
     description: 'Mencetak Generasi Berilmu, Berakhlak Qur’ani, dan Mandiri.',
   },
   robots: { index: true, follow: true },
+  icons: { icon: SITE.logoUrl, apple: SITE.logoUrl },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

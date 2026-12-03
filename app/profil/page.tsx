@@ -38,23 +38,38 @@ function StaffGrid() {
     );
   }
 
+  // Kelompokkan sesuai struktur yayasan: Pembina, Pengurus, Pengawas.
+  // Baris tanpa kelompok (data lama) ditampilkan di bawah Pengurus.
+  const ORDER = ['Pembina', 'Pengurus', 'Pengawas'];
+  const groups = ORDER.map((kelompok) => ({
+    kelompok,
+    members: staff.filter((s) => (s.kelompok ?? 'Pengurus') === kelompok),
+  })).filter((g) => g.members.length > 0);
+
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {staff.map((s) => (
-        <div key={s.id} className="overflow-hidden rounded-xl border border-emerald-800/10 bg-white shadow-sm">
-          {s.foto_url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={s.foto_url} alt={s.nama} className="h-64 w-full object-cover" loading="lazy" />
-          ) : (
-            <div className="flex h-64 w-full items-center justify-center bg-emerald-800/10">
-              <span className="flex h-24 w-24 items-center justify-center rounded-full bg-emerald-800 text-3xl font-extrabold text-white">
-                {s.nama.charAt(0)}
-              </span>
-            </div>
-          )}
-          <div className="p-5 text-center">
-            <h3 className="text-lg font-bold text-ink">{s.nama}</h3>
-            <p className="mt-1 text-sm font-semibold text-emerald-800">{s.jabatan}</p>
+    <div className="space-y-10">
+      {groups.map((g) => (
+        <div key={g.kelompok}>
+          <h3 className="text-xl font-extrabold text-emerald-800">{g.kelompok}</h3>
+          <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {g.members.map((s) => (
+              <div key={s.id} className="overflow-hidden rounded-xl border border-emerald-800/10 bg-white shadow-sm">
+                {s.foto_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={s.foto_url} alt={s.nama} className="h-64 w-full object-cover" loading="lazy" />
+                ) : (
+                  <div className="flex h-64 w-full items-center justify-center bg-emerald-800/10">
+                    <span className="flex h-24 w-24 items-center justify-center rounded-full bg-emerald-800 text-3xl font-extrabold text-white">
+                      {s.nama.charAt(0)}
+                    </span>
+                  </div>
+                )}
+                <div className="p-5 text-center">
+                  <h3 className="text-lg font-bold text-ink">{s.nama}</h3>
+                  <p className="mt-1 text-sm font-semibold text-emerald-800">{s.jabatan}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       ))}
@@ -136,9 +151,9 @@ export default function ProfilPage() {
           perundang-undangan yang berlaku.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-lg border-2 border-dashed border-gold-500/70 bg-cream p-5">
+          <div className="rounded-lg border border-emerald-800/20 bg-white p-5">
             <h3 className="font-bold text-ink">SK Kemenkumham</h3>
-            <p className="mt-2 font-mono text-sm text-slate-700">{SITE.placeholders.skKemenkumham}</p>
+            <p className="mt-2 font-mono text-sm text-slate-700">{SITE.skKemenkumham}</p>
           </div>
           <div className="rounded-lg border-2 border-dashed border-gold-500/70 bg-cream p-5">
             <h3 className="font-bold text-ink">Akta Notaris</h3>
@@ -146,8 +161,7 @@ export default function ProfilPage() {
           </div>
         </div>
         <p className="mt-4 text-sm text-slate-500">
-          Nomor SK dan Akta akan ditampilkan di sini setelah dikonfirmasi oleh pengurus yayasan. Lihat{' '}
-          <code>DATA_YANG_DIBUTUHKAN.md</code>.
+          Nomor Akta Notaris akan ditampilkan di sini setelah dikonfirmasi oleh pengurus yayasan.
         </p>
       </section>
 

@@ -35,8 +35,8 @@ VALUES ('[CONTOH] Mitra Teladan', NULL, NULL, true, 1)
 ON CONFLICT DO NOTHING;
 
 -- 1 contoh pengurus (aktif)
-INSERT INTO public.staff (nama, jabatan, foto_url, urutan, is_active)
-VALUES ('[CONTOH] Nama Pengurus', '[CONTOH] Jabatan', NULL, 1, true)
+INSERT INTO public.staff (nama, jabatan, kelompok, foto_url, urutan, is_active)
+VALUES ('[CONTOH] Nama Pengurus', '[CONTOH] Jabatan', 'Pengurus', NULL, 1, true)
 ON CONFLICT DO NOTHING;
 
 -- 1 contoh kampanye (aktif)
