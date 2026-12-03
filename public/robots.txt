@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ydis.assarqowi.ponpes.id/sitemap.xml

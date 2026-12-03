@@ -1,0 +1,69 @@
+import type { Metadata } from 'next';
+import { Amiri, Plus_Jakarta_Sans } from 'next/font/google';
+import './globals.css';
+import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/Footer';
+import { WhatsAppFab } from '@/components/WhatsAppFab';
+import { SITE } from '@/lib/site';
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+const amiri = Amiri({
+  subsets: ['arabic', 'latin'],
+  weight: ['400', '700'],
+  variable: '--font-amiri',
+  display: 'swap',
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.domain),
+  title: {
+    default: 'Yayasan Darul Ilmi Sonokembang — Mencetak Generasi Berilmu, Berakhlak Qur’ani, dan Mandiri',
+    template: '%s | Yayasan Darul Ilmi Sonokembang',
+  },
+  description:
+    'Yayasan Darul Ilmi Sonokembang (YDIS) menaungi Pondok Pesantren Sirojul Ulum As-Sarqowi, sekolah formal, TPQ Raudlatul Ulum, dan Madrasah Diniyah di Sonokembang, Gondanglegi, Malang. Pendidikan keagamaan, pemberdayaan masyarakat, dan pengembangan ekonomi umat.',
+  keywords: [
+    'Yayasan Darul Ilmi Sonokembang',
+    'YDIS',
+    'Pondok Pesantren Sirojul Ulum As-Sarqowi',
+    'TPQ Raudlatul Ulum',
+    'Gondanglegi',
+    'Malang',
+    'Pesantren Malang',
+  ],
+  authors: [{ name: 'Yayasan Darul Ilmi Sonokembang' }],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: SITE.domain,
+    siteName: SITE.name,
+    title: 'Yayasan Darul Ilmi Sonokembang',
+    description:
+      'Mencetak Generasi Berilmu, Berakhlak Qur’ani, dan Mandiri — Pondok Pesantren Sirojul Ulum As-Sarqowi, sekolah formal, TPQ, dan Madrasah Diniyah.',
+    locale: 'id_ID',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Yayasan Darul Ilmi Sonokembang',
+    description: 'Mencetak Generasi Berilmu, Berakhlak Qur’ani, dan Mandiri.',
+  },
+  robots: { index: true, follow: true },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="id">
+      <body className={`${jakarta.variable} ${amiri.variable} font-sans antialiased`}>
+        <Navbar />
+        <main className="min-h-[60vh]">{children}</main>
+        <Footer />
+        <WhatsAppFab />
+      </body>
+    </html>
+  );
+}

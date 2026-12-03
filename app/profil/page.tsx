@@ -1,0 +1,165 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { fetchStaff, isSupabaseConfigured } from '@/lib/supabase';
+import type { Staff } from '@/lib/types';
+import { SITE } from '@/lib/site';
+
+const TABS = [
+  { id: 'tentang', label: 'Tentang Kami' },
+  { id: 'visi-misi', label: 'Visi & Misi' },
+  { id: 'legalitas', label: 'Legalitas' },
+  { id: 'pengurus', label: 'Struktur Pengurus' },
+];
+
+function StaffGrid() {
+  const [staff, setStaff] = useState<Staff[]>([]);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    fetchStaff().then((s) => {
+      setStaff(s);
+      setLoaded(true);
+    });
+  }, []);
+
+  if (!loaded) return <p className="text-slate-500">Memuat data pengurus…</p>;
+
+  if (staff.length === 0) {
+    return (
+      <div className="rounded-xl border border-dashed border-emerald-800/30 bg-white p-8 text-center">
+        <p className="font-semibold text-emerald-800">Struktur pengurus sedang dilengkapi.</p>
+        <p className="mt-1 text-sm text-slate-600">
+          {isSupabaseConfigured
+            ? 'Data pengurus akan tampil setelah diisi panitia melalui dashboard Supabase (tabel staff, is_active = true).'
+            : 'Data pengurus akan tampil setelah Supabase dihubungkan dan tabel staff diisi panitia.'}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {staff.map((s) => (
+        <div key={s.id} className="overflow-hidden rounded-xl border border-emerald-800/10 bg-white shadow-sm">
+          {s.foto_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={s.foto_url} alt={s.nama} className="h-64 w-full object-cover" loading="lazy" />
+          ) : (
+            <div className="flex h-64 w-full items-center justify-center bg-emerald-800/10">
+              <span className="flex h-24 w-24 items-center justify-center rounded-full bg-emerald-800 text-3xl font-extrabold text-white">
+                {s.nama.charAt(0)}
+              </span>
+            </div>
+          )}
+          <div className="p-5 text-center">
+            <h3 className="text-lg font-bold text-ink">{s.nama}</h3>
+            <p className="mt-1 text-sm font-semibold text-emerald-800">{s.jabatan}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function ProfilPage() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <h1 className="text-4xl font-extrabold text-emerald-800">Profil Yayasan</h1>
+      <p className="mt-2 max-w-3xl text-slate-600">
+        Mengenal Yayasan Darul Ilmi Sonokembang — sejarah, visi dan misi, legalitas, serta para pengurusnya.
+      </p>
+
+      {/* Anchor tabs */}
+      <nav className="mt-8 flex flex-wrap gap-2" aria-label="Sub-bagian profil">
+        {TABS.map((t) => (
+          <a
+            key={t.id}
+            href={`#${t.id}`}
+            className="rounded-full border-2 border-emerald-800 px-4 py-2 text-sm font-bold text-emerald-800 transition hover:bg-emerald-800 hover:text-white"
+          >
+            {t.label}
+          </a>
+        ))}
+      </nav>
+
+      <section id="tentang" className="mt-10 scroll-mt-24 rounded-xl bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-extrabold text-emerald-800">Tentang Kami</h2>
+        <div className="mt-4 space-y-4 leading-relaxed text-slate-700">
+          <p>
+            Yayasan Darul Ilmi Sonokembang (YDIS) adalah lembaga nirlaba yang berdiri pada tahun{' '}
+            {SITE.foundedYear} di Dusun Sonokembang, Desa Sepanjang, Kecamatan Gondanglegi, Kabupaten Malang.
+            Yayasan ini menaungi Pondok Pesantren Sirojul Ulum As-Sarqowi — pesantren yang telah berdiri lebih
+            dahulu, pada 4 Januari 2002, atas rintisan KH. Chofi — beserta unit-unit pendidikan di bawahnya:
+            sekolah formal, TPQ Raudlatul Ulum, dan Madrasah Diniyah.
+          </p>
+          <p>
+            Nama “Darul Ilmi” berarti “rumah ilmu”. Yayasan ini hadir sebagai wadah legal dan manajerial bagi
+            kegiatan dakwah dan pendidikan pesantren: mengelola pendidikan keagamaan, pemberdayaan masyarakat,
+            pengembangan ekonomi umat, serta bantuan kemanusiaan — semuanya berpusat di Sonokembang.
+          </p>
+          <p>
+            Seluruh kegiatan yayasan dijalankan secara swadaya dan gotong royong bersama masyarakat, para alumni,
+            dan para donatur yang peduli pada pendidikan pesantren.
+          </p>
+        </div>
+      </section>
+
+      <section id="visi-misi" className="mt-8 scroll-mt-24 rounded-xl bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-extrabold text-emerald-800">Visi &amp; Misi</h2>
+        <h3 className="mt-5 text-lg font-bold text-ink">Visi</h3>
+        <blockquote className="mt-2 rounded-lg border-l-4 border-gold-500 bg-cream p-4 text-lg font-semibold leading-relaxed text-emerald-800">
+          “Terwujudnya generasi yang berilmu, berakhlak Qur&rsquo;ani, dan mandiri, yang bermanfaat bagi umat dan
+          bangsa.”
+        </blockquote>
+        <p className="mt-3 text-sm text-slate-500">
+          [ISI DULU: rumusan visi resmi yayasan — teks di atas adalah rumusan kerja dari tagline situs; mohon
+          dikonfirmasi/diganti dengan rumusan resmi pengurus.]
+        </p>
+        <h3 className="mt-6 text-lg font-bold text-ink">Misi</h3>
+        <ul className="mt-2 list-disc space-y-2 pl-6 leading-relaxed text-slate-700">
+          <li>Menyelenggarakan pendidikan keagamaan yang berkualitas di pesantren, TPQ, dan Madrasah Diniyah.</li>
+          <li>Membina akhlak Qur&rsquo;ani santri dan masyarakat melalui kajian dan pembinaan berkelanjutan.</li>
+          <li>Memberdayakan masyarakat Sonokembang dan sekitarnya secara sosial dan ekonomi.</li>
+          <li>Mengelola amanah donasi, wakaf, dan kemitraan secara transparan dan akuntabel.</li>
+        </ul>
+        <p className="mt-3 text-sm text-slate-500">
+          [ISI DULU: rumusan misi resmi yayasan — butir di atas adalah rumusan kerja; mohon dikonfirmasi/diganti
+          dengan rumusan resmi pengurus.]
+        </p>
+      </section>
+
+      <section id="legalitas" className="mt-8 scroll-mt-24 rounded-xl bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-extrabold text-emerald-800">Legalitas</h2>
+        <p className="mt-3 text-slate-700">
+          Yayasan Darul Ilmi Sonokembang adalah badan hukum yayasan yang terdaftar sesuai peraturan
+          perundang-undangan yang berlaku.
+        </p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div className="rounded-lg border-2 border-dashed border-gold-500/70 bg-cream p-5">
+            <h3 className="font-bold text-ink">SK Kemenkumham</h3>
+            <p className="mt-2 font-mono text-sm text-slate-700">{SITE.placeholders.skKemenkumham}</p>
+          </div>
+          <div className="rounded-lg border-2 border-dashed border-gold-500/70 bg-cream p-5">
+            <h3 className="font-bold text-ink">Akta Notaris</h3>
+            <p className="mt-2 font-mono text-sm text-slate-700">{SITE.placeholders.aktaNotaris}</p>
+          </div>
+        </div>
+        <p className="mt-4 text-sm text-slate-500">
+          Nomor SK dan Akta akan ditampilkan di sini setelah dikonfirmasi oleh pengurus yayasan. Lihat{' '}
+          <code>DATA_YANG_DIBUTUHKAN.md</code>.
+        </p>
+      </section>
+
+      <section id="pengurus" className="mt-8 scroll-mt-24">
+        <h2 className="text-2xl font-extrabold text-emerald-800">Struktur Pengurus</h2>
+        <p className="mt-2 text-slate-600">
+          Para pengurus Yayasan Darul Ilmi Sonokembang yang mengemban amanah mengelola yayasan dan unit-unitnya.
+        </p>
+        <div className="mt-6">
+          <StaffGrid />
+        </div>
+      </section>
+    </div>
+  );
+}
