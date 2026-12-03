@@ -39,6 +39,23 @@ function formatRupiah(n: number | null): string {
 export default function ProgramPage() {
   const [programs, setPrograms] = useState<ProgramItem[]>([]);
   const [loaded, setLoaded] = useState(false);
+  // Tab pilar — sama seperti tab unit di /unit: tiap tombol menampilkan
+  // satu halaman konten, bukan bergeser ke bawah.
+  const [activePillar, setActivePillar] = useState<string>('pendidikan');
+
+  // Dukung tautan langsung dari Beranda seperti /program#ekonomi
+  // (membuka pilar yang dimaksud).
+  useEffect(() => {
+    const hash = window.location.hash.replace('#', '');
+    if (PILLARS.some((p) => p.id === hash)) setActivePillar(hash);
+  }, []);
+
+  function selectPillar(id: string) {
+    setActivePillar(id);
+    window.history.replaceState(null, '', `#${id}`);
+  }
+
+  const pillar = PILLARS.find((p) => p.id === activePillar) ?? PILLARS[0];
 
   useEffect(() => {
     fetchPrograms().then((p) => {
@@ -54,36 +71,41 @@ export default function ProgramPage() {
         Empat pilar program Yayasan Darul Ilmi Sonokembang — pendidikan, ekonomi, pemberdayaan, dan kemanusiaan.
       </p>
 
-      <nav className="mt-8 flex flex-wrap gap-2" aria-label="Pilar program">
+      {/* Tab pilar */}
+      <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Pilar program">
         {PILLARS.map((p) => (
-          <a
+          <button
             key={p.id}
-            href={`#${p.id}`}
-            className="rounded-full border-2 border-emerald-800 px-4 py-2 text-sm font-bold text-emerald-800 transition hover:bg-emerald-800 hover:text-white"
+            type="button"
+            role="tab"
+            aria-selected={activePillar === p.id}
+            onClick={() => selectPillar(p.id)}
+            className={`rounded-full border-2 px-4 py-2 text-sm font-bold transition ${
+              activePillar === p.id
+                ? 'border-emerald-800 bg-emerald-800 text-white'
+                : 'border-emerald-800 bg-white text-emerald-800 hover:bg-emerald-800/10'
+            }`}
           >
             {p.title}
-          </a>
-        ))}
-      </nav>
-
-      <div className="mt-8 space-y-6">
-        {PILLARS.map((p) => (
-          <section key={p.id} id={p.id} className="scroll-mt-24 rounded-xl bg-white p-6 shadow-sm sm:p-8">
-            <h2 className="text-2xl font-extrabold text-emerald-800">{p.title}</h2>
-            <p className="mt-3 leading-relaxed text-slate-700">{p.desc}</p>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-              {p.points.map((pt) => (
-                <li key={pt} className="flex items-start gap-2 text-sm text-slate-700">
-                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-800 text-xs font-bold text-white">
-                    ✓
-                  </span>
-                  {pt}
-                </li>
-              ))}
-            </ul>
-          </section>
+          </button>
         ))}
       </div>
+
+      {/* Detail pilar aktif */}
+      <section className="mt-6 rounded-xl bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-extrabold text-emerald-800">{pillar.title}</h2>
+        <p className="mt-3 leading-relaxed text-slate-700">{pillar.desc}</p>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          {pillar.points.map((pt) => (
+            <li key={pt} className="flex items-start gap-2 text-sm text-slate-700">
+              <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-800 text-xs font-bold text-white">
+                ✓
+              </span>
+              {pt}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="mt-10">
         <h2 className="text-2xl font-extrabold text-emerald-800">Kampanye &amp; Proyek Aktif</h2>
