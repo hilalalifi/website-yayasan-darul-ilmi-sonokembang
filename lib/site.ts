@@ -18,6 +18,8 @@ export const SITE = {
   mapsEmbed:
     'https://maps.google.com/maps?q=Pondok%20Pesantren%20Sirojul%20Ulum%20As-Sarqowi%2C%20Sonokembang%2C%20Gondanglegi%2C%20Malang&t=&z=15&ie=UTF8&iwloc=&output=embed',
   pesantrenUrl: 'https://assarqowi.ponpes.id',
+  // Website SMP PGRI AS SARQOWI (live sejak 3 Des 2026).
+  smpUrl: 'https://smp.assarqowi.ponpes.id',
   // Logo resmi yayasan (diterima 3 Des 2026, diunggah ke bucket Supabase ydis-assets).
   logoUrl:
     'https://cbazgmedzqmufyelnrlh.supabase.co/storage/v1/object/public/ydis-assets/logo-ydis.png',

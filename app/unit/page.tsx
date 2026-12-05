@@ -18,6 +18,7 @@ const UNIT_DETAILS: Record<string, { title: string; desc: string; points: string
     title: 'Sekolah Formal — SMP PGRI AS SARQOWI & MA',
     desc: 'Pendidikan formal di bawah naungan yayasan, memadukan kurikulum nasional dengan pembinaan keislaman pesantren. SMP PGRI AS SARQOWI berada di Gondanglegi, Malang.',
     points: ['SMP PGRI AS SARQOWI', 'Madrasah Aliyah (MA)'],
+    external: { label: 'Kunjungi Website SMP', href: SITE.smpUrl },
   },
   tpq: {
     title: 'TPQ Raudlatul Ulum',
