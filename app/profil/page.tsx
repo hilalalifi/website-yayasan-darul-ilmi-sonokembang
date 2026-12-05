@@ -53,21 +53,20 @@ function StaffGrid() {
           <h3 className="text-xl font-extrabold text-emerald-800">{g.kelompok}</h3>
           <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {g.members.map((s) => (
-              <div key={s.id} className="overflow-hidden rounded-xl border border-emerald-800/10 bg-white shadow-sm">
+              <div key={s.id} className="rounded-xl border border-emerald-800/10 bg-white p-6 text-center shadow-sm">
                 {s.foto_url ? (
+                  // Foto bundar berbingkai emas (seperti kartu pengurus situs pesantren).
+                  // object-top menjaga kepala tetap terlihat di dalam lingkaran.
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={s.foto_url} alt={s.nama} className="aspect-[3/4] w-full object-cover object-top" loading="lazy" />
+                  <img src={s.foto_url} alt={s.nama} className="mx-auto h-40 w-40 rounded-full object-cover object-top ring-4 ring-gold-500" loading="lazy" />
                 ) : (
-                  <div className="flex aspect-[3/4] w-full items-center justify-center bg-emerald-800/10">
-                    <span className="flex h-24 w-24 items-center justify-center rounded-full bg-emerald-800 text-3xl font-extrabold text-white">
-                      {s.nama.charAt(0)}
-                    </span>
+                  <div className="mx-auto flex h-40 w-40 items-center justify-center rounded-full bg-emerald-800 text-4xl font-extrabold text-white ring-4 ring-gold-500">
+                    {s.nama.charAt(0)}
                   </div>
                 )}
-                <div className="p-5 text-center">
-                  <h3 className="text-lg font-bold text-ink">{s.nama}</h3>
-                  <p className="mt-1 text-sm font-semibold text-emerald-800">{s.jabatan}</p>
-                </div>
+                <h3 className="mt-4 text-xl font-extrabold text-ink">{s.nama}</h3>
+                <p className="mt-1 text-sm font-bold text-gold-600">{s.jabatan}</p>
+                <p className="mt-2 text-sm text-slate-500">{(s.kelompok ?? 'Pengurus') + ' Yayasan'}</p>
               </div>
             ))}
           </div>
