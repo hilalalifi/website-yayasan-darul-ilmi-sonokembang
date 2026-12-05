@@ -41,7 +41,7 @@ website-ydis/
 │   ├── page.tsx            # Beranda (hero, program, aktivitas, mitra kondisional)
 │   ├── profil/page.tsx     # Profil + anchor tabs + legalitas + pengurus
 │   ├── program/page.tsx    # 4 pilar program + kampanye aktif
-│   ├── unit/page.tsx       # Tab 4 unit + form pendaftaran → registrations
+│   ├── unit/page.tsx       # Tab 4 unit + tombol PSB → https://assarqowi.ponpes.id/#psb
 │   ├── galeri/page.tsx     # Grid + filter kategori + lightbox
 │   ├── aktivitas/page.tsx  # Daftar aktivitas
 │   ├── aktivitas/[id]/     # Detail aktivitas (generateStaticParams)
