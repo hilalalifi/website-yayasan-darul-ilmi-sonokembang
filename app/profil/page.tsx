@@ -56,9 +56,9 @@ function StaffGrid() {
               <div key={s.id} className="overflow-hidden rounded-xl border border-emerald-800/10 bg-white shadow-sm">
                 {s.foto_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={s.foto_url} alt={s.nama} className="h-64 w-full object-cover object-top" loading="lazy" />
+                  <img src={s.foto_url} alt={s.nama} className="aspect-[3/4] w-full object-cover object-top" loading="lazy" />
                 ) : (
-                  <div className="flex h-64 w-full items-center justify-center bg-emerald-800/10">
+                  <div className="flex aspect-[3/4] w-full items-center justify-center bg-emerald-800/10">
                     <span className="flex h-24 w-24 items-center justify-center rounded-full bg-emerald-800 text-3xl font-extrabold text-white">
                       {s.nama.charAt(0)}
                     </span>
