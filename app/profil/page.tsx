@@ -38,9 +38,10 @@ function StaffGrid() {
     );
   }
 
-  // Kelompokkan sesuai struktur yayasan: Pembina, Pengurus, Pengawas.
+  // Kelompokkan sesuai struktur yayasan — Pengawas di posisi paling atas,
+  // lalu Pembina, lalu Pengurus (permintaan 7 Des 2026).
   // Baris tanpa kelompok (data lama) ditampilkan di bawah Pengurus.
-  const ORDER = ['Pembina', 'Pengurus', 'Pengawas'];
+  const ORDER = ['Pengawas', 'Pembina', 'Pengurus'];
   const groups = ORDER.map((kelompok) => ({
     kelompok,
     members: staff.filter((s) => (s.kelompok ?? 'Pengurus') === kelompok),
