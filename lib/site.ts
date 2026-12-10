@@ -20,9 +20,11 @@ export const SITE = {
   pesantrenUrl: 'https://assarqowi.ponpes.id',
   // Website SMP PGRI AS SARQOWI (live sejak 3 Des 2026).
   smpUrl: 'https://smp.assarqowi.ponpes.id',
-  // Logo resmi yayasan (diterima 3 Des 2026, diunggah ke bucket Supabase ydis-assets).
+  // Logo resmi yayasan — logo asli berlatar transparan kiriman Muhammad
+  // 10 Des 2026 (logo-ydis-v2.png, 334x337); logo lama logo-ydis.png
+  // tetap tersimpan di bucket sebagai arsip.
   logoUrl:
-    'https://cbazgmedzqmufyelnrlh.supabase.co/storage/v1/object/public/ydis-assets/logo-ydis.png',
+    'https://cbazgmedzqmufyelnrlh.supabase.co/storage/v1/object/public/ydis-assets/logo-ydis-v2.png',
   // Nomor SK Kemenkumham — dari dokumen Struktur_Yayasan.docx (3 Des 2026).
   skKemenkumham: 'AHU-0003482.AH.01.04.Tahun 2026',
   social: {
