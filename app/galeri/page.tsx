@@ -74,8 +74,8 @@ export default function GaleriPage() {
             <p className="font-semibold text-emerald-800">Belum ada foto pada kategori ini.</p>
             <p className="mt-1 text-sm text-slate-600">
               {isSupabaseConfigured
-                ? 'Panitia dapat menambahkan foto melalui dashboard Supabase (tabel galleries, is_published = true) dan mengunggah gambar ke bucket ydis-assets.'
-                : 'Hubungkan Supabase terlebih dahulu (isi .env.local) lalu isi tabel galleries.'}
+                ? 'Foto-foto kegiatan yayasan akan tampil di halaman ini.'
+                : 'Foto-foto kegiatan yayasan akan tampil di halaman ini.'}
             </p>
           </div>
         ) : (

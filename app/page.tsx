@@ -157,8 +157,8 @@ export default function HomePage() {
                 <p className="font-semibold text-emerald-800">Belum ada aktivitas yang diterbitkan.</p>
                 <p className="mt-1 text-sm text-slate-600">
                   {isSupabaseConfigured
-                    ? 'Panitia dapat menambahkan berita/kegiatan melalui dashboard Supabase (tabel activities, is_published = true).'
-                    : 'Hubungkan Supabase terlebih dahulu (isi .env.local) lalu terbitkan aktivitas di tabel activities.'}
+                    ? 'Berita dan kegiatan terbaru yayasan akan tampil di halaman ini.'
+                    : 'Berita dan kegiatan terbaru yayasan akan tampil di halaman ini.'}
                 </p>
               </div>
             ) : (

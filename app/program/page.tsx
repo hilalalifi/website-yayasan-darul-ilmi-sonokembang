@@ -118,8 +118,8 @@ export default function ProgramPage() {
               <p className="font-semibold text-emerald-800">Belum ada kampanye aktif yang ditampilkan.</p>
               <p className="mt-1 text-sm text-slate-600">
                 {isSupabaseConfigured
-                  ? 'Panitia dapat menambahkan kampanye melalui dashboard Supabase (tabel programs, is_active = true).'
-                  : 'Hubungkan Supabase terlebih dahulu (isi .env.local) lalu isi tabel programs.'}
+                  ? 'Kampanye dan proyek aktif akan tampil di halaman ini.'
+                  : 'Kampanye dan proyek aktif akan tampil di halaman ini.'}
               </p>
             </div>
           ) : (

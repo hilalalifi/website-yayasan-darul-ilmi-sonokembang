@@ -31,8 +31,8 @@ function StaffGrid() {
         <p className="font-semibold text-emerald-800">Struktur pengurus sedang dilengkapi.</p>
         <p className="mt-1 text-sm text-slate-600">
           {isSupabaseConfigured
-            ? 'Data pengurus akan tampil setelah diisi panitia melalui dashboard Supabase (tabel staff, is_active = true).'
-            : 'Data pengurus akan tampil setelah Supabase dihubungkan dan tabel staff diisi panitia.'}
+            ? 'Susunan pengurus yayasan akan tampil di halaman ini.'
+            : 'Susunan pengurus yayasan akan tampil di halaman ini.'}
         </p>
       </div>
     );
