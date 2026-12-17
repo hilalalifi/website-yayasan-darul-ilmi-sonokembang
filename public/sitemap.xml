@@ -6,5 +6,6 @@
   <url><loc>https://ydis.assarqowi.ponpes.id/unit/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ydis.assarqowi.ponpes.id/galeri/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ydis.assarqowi.ponpes.id/aktivitas/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ydis.assarqowi.ponpes.id/aktivitas/2/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ydis.assarqowi.ponpes.id/kontak-donasi/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
