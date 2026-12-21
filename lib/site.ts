@@ -31,6 +31,8 @@ export const SITE = {
     youtube: 'https://www.youtube.com/@darulilmi_sonokembang',
     instagram: 'https://www.instagram.com/ppsirojululumassarqowi',
     tiktok: 'https://www.tiktok.com/@ppsirojululumassarqowi',
+    // Facebook Pondok Pesantren Sirojul Ulum As-Sarqowi.
+    facebook: 'https://www.facebook.com/assarqowi',
   },
   // Placeholder yang BELUM diketahui — jangan diisi karangan.
   placeholders: {
