@@ -1,8 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { fetchPrograms, isSupabaseConfigured } from '@/lib/supabase';
-import type { ProgramItem } from '@/lib/types';
 
 const PILLARS = [
   {
@@ -31,14 +29,7 @@ const PILLARS = [
   },
 ];
 
-function formatRupiah(n: number | null): string {
-  if (n === null || n === undefined) return '—';
-  return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
-}
-
 export default function ProgramPage() {
-  const [programs, setPrograms] = useState<ProgramItem[]>([]);
-  const [loaded, setLoaded] = useState(false);
   // Tab pilar — sama seperti tab unit di /unit: tiap tombol menampilkan
   // satu halaman konten, bukan bergeser ke bawah.
   const [activePillar, setActivePillar] = useState<string>('pendidikan');
@@ -56,13 +47,6 @@ export default function ProgramPage() {
   }
 
   const pillar = PILLARS.find((p) => p.id === activePillar) ?? PILLARS[0];
-
-  useEffect(() => {
-    fetchPrograms().then((p) => {
-      setPrograms(p);
-      setLoaded(true);
-    });
-  }, []);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -105,55 +89,6 @@ export default function ProgramPage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="text-2xl font-extrabold text-emerald-800">Kampanye &amp; Proyek Aktif</h2>
-        <p className="mt-2 text-slate-600">Kampanye dan proyek yang sedang berjalan dan membutuhkan dukungan Anda.</p>
-        <div className="mt-6">
-          {!loaded ? (
-            <p className="text-slate-500">Memuat kampanye…</p>
-          ) : programs.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-emerald-800/30 bg-white p-8 text-center">
-              <p className="font-semibold text-emerald-800">Belum ada kampanye aktif yang ditampilkan.</p>
-              <p className="mt-1 text-sm text-slate-600">
-                {isSupabaseConfigured
-                  ? 'Kampanye dan proyek aktif akan tampil di halaman ini.'
-                  : 'Kampanye dan proyek aktif akan tampil di halaman ini.'}
-              </p>
-            </div>
-          ) : (
-            <div className="grid gap-6 md:grid-cols-2">
-              {programs.map((pr) => {
-                const pct =
-                  pr.target_dana && pr.target_dana > 0
-                    ? Math.min(100, Math.round(((pr.dana_terkumpul ?? 0) / pr.target_dana) * 100))
-                    : null;
-                return (
-                  <article key={pr.id} className="rounded-xl border border-emerald-800/10 bg-white p-6 shadow-sm">
-                    <span className="rounded-full bg-emerald-800 px-2.5 py-1 text-xs font-semibold text-white">
-                      {pr.pilar}
-                    </span>
-                    <h3 className="mt-3 text-xl font-bold text-ink">{pr.judul}</h3>
-                    {pr.deskripsi && <p className="mt-2 text-sm leading-relaxed text-slate-600">{pr.deskripsi}</p>}
-                    <div className="mt-4 text-sm text-slate-700">
-                      <p>
-                        Terkumpul: <strong className="text-emerald-800">{formatRupiah(pr.dana_terkumpul)}</strong>
-                        {' / '}Target: <strong>{formatRupiah(pr.target_dana)}</strong>
-                      </p>
-                      {pct !== null && (
-                        <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-emerald-800/10">
-                          <div className="h-full rounded-full bg-gold-500" style={{ width: `${pct}%` }} />
-                        </div>
-                      )}
-                      {pct !== null && <p className="mt-1 text-xs text-slate-500">{pct}% tercapai</p>}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          )}
-        </div>
       </section>
     </div>
   );
