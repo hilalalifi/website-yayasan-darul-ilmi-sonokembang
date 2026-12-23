@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { fetchActivities, fetchPartners } from '@/lib/supabase';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import type { Activity, Partner } from '@/lib/types';
-import { ActivityCard } from '@/components/ActivityCard';
+import { ActivityCard, formatDate } from '@/components/ActivityCard';
 import { SITE } from '@/lib/site';
 
 const PROGRAM_CARDS = [
@@ -95,9 +95,12 @@ export default function HomePage() {
   const [activities, setActivities] = useState<Activity[]>([]);
   const [partners, setPartners] = useState<Partner[]>([]);
   const [loaded, setLoaded] = useState(false);
+  // Geseran kartu aktivitas di ponsel + titik penandanya.
+  const swipeRef = useRef<HTMLDivElement>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
-    Promise.all([fetchActivities(3), fetchPartners()]).then(([a, p]) => {
+    Promise.all([fetchActivities(4), fetchPartners()]).then(([a, p]) => {
       setActivities(a);
       setPartners(p);
       setLoaded(true);
@@ -162,11 +165,115 @@ export default function HomePage() {
                 </p>
               </div>
             ) : (
-              <div className="grid gap-6 md:grid-cols-3">
-                {activities.map((a) => (
-                  <ActivityCard key={a.id} activity={a} />
-                ))}
-              </div>
+              <>
+                {/* Ponsel: kartu geser menyamping + titik penanda */}
+                <div className="md:hidden">
+                  <div
+                    ref={swipeRef}
+                    onScroll={() => {
+                      const el = swipeRef.current;
+                      if (!el) return;
+                      const card = el.firstElementChild as HTMLElement | null;
+                      if (!card) return;
+                      const step = card.offsetWidth + 16;
+                      setActiveSlide(Math.min(activities.length - 1, Math.round(el.scrollLeft / step)));
+                    }}
+                    className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  >
+                    {activities.map((a) => (
+                      <div key={a.id} className="w-[85%] shrink-0 snap-center">
+                        <ActivityCard activity={a} />
+                      </div>
+                    ))}
+                  </div>
+                  {activities.length > 1 && (
+                    <div className="mt-3 flex justify-center gap-1.5" aria-hidden="true">
+                      {activities.map((a, i) => (
+                        <span
+                          key={a.id}
+                          className={`h-2 rounded-full transition-all ${
+                            i === activeSlide ? 'w-5 bg-emerald-800' : 'w-2 bg-emerald-800/25'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Desktop: berita terbaru besar di kiri, berita sebelumnya di kanan */}
+                <div className="hidden gap-6 md:grid md:grid-cols-2">
+                  {(() => {
+                    const [latest, ...older] = activities;
+                    return (
+                      <>
+                        <article className="flex flex-col overflow-hidden rounded-xl border border-emerald-800/10 bg-white shadow-sm transition hover:shadow-md">
+                          {latest.cover_url ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={latest.cover_url} alt={latest.judul} className="h-72 w-full object-cover lg:h-80" loading="lazy" />
+                          ) : (
+                            <div className="flex h-72 w-full items-center justify-center bg-emerald-800/10 text-emerald-800 lg:h-80">
+                              <span className="font-arabic text-4xl" dir="rtl" lang="ar">دار العلم</span>
+                            </div>
+                          )}
+                          <div className="flex flex-1 flex-col p-6">
+                            <div className="flex items-center gap-2 text-xs">
+                              {latest.kategori && (
+                                <span className="rounded-full bg-emerald-800 px-2.5 py-1 font-semibold text-white">{latest.kategori}</span>
+                              )}
+                              <time className="text-slate-500">{formatDate(latest.tanggal_publikasi)}</time>
+                            </div>
+                            <h3 className="mt-3 text-2xl font-bold leading-snug text-ink">{latest.judul}</h3>
+                            {latest.ringkasan && (
+                              <p className="mt-2 flex-1 leading-relaxed text-slate-600">{latest.ringkasan}</p>
+                            )}
+                            <Link
+                              href={`/aktivitas/${latest.id}`}
+                              className="mt-4 text-sm font-bold text-emerald-800 hover:text-gold-600 hover:underline"
+                            >
+                              Baca Selengkapnya →
+                            </Link>
+                          </div>
+                        </article>
+                        <div className="flex flex-col divide-y divide-emerald-800/10">
+                          {older.map((a) => (
+                            <Link
+                              key={a.id}
+                              href={`/aktivitas/${a.id}`}
+                              className="group flex gap-4 py-4 first:pt-0 last:pb-0"
+                            >
+                              {a.cover_url ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                  src={a.cover_url}
+                                  alt={a.judul}
+                                  className="h-20 w-28 shrink-0 rounded-lg object-cover"
+                                  loading="lazy"
+                                />
+                              ) : (
+                                <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-lg bg-emerald-800/10 text-emerald-800">
+                                  <span className="font-arabic text-xl" dir="rtl" lang="ar">دار العلم</span>
+                                </div>
+                              )}
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-2 text-xs">
+                                  {a.kategori && (
+                                    <span className="rounded-full bg-emerald-800 px-2.5 py-1 font-semibold text-white">{a.kategori}</span>
+                                  )}
+                                  <time className="text-slate-500">{formatDate(a.tanggal_publikasi)}</time>
+                                </div>
+                                <h3 className="mt-2 font-bold leading-snug text-ink group-hover:text-emerald-800">{a.judul}</h3>
+                                <span className="mt-1 inline-block text-sm font-bold text-emerald-800 group-hover:text-gold-600 group-hover:underline">
+                                  Selengkapnya →
+                                </span>
+                              </div>
+                            </Link>
+                          ))}
+                        </div>
+                      </>
+                    );
+                  })()}
+                </div>
+              </>
             )}
           </div>
         </div>
