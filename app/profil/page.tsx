@@ -56,12 +56,12 @@ function StaffGrid() {
             {g.members.map((s) => (
               <div key={s.id} className="rounded-xl border border-emerald-800/10 bg-white p-6 text-center shadow-sm">
                 {s.foto_url ? (
-                  // Foto bundar berbingkai emas (seperti kartu pengurus situs pesantren).
-                  // object-top menjaga kepala tetap terlihat di dalam lingkaran.
+                  // Foto segi empat portrait berbingkai emas.
+                  // object-top menjaga kepala tetap terlihat di dalam bingkai.
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={s.foto_url} alt={s.nama} className="mx-auto h-40 w-40 rounded-full object-cover object-top ring-4 ring-gold-500" loading="lazy" />
+                  <img src={s.foto_url} alt={s.nama} className="mx-auto aspect-[3/4] w-40 rounded-lg object-cover object-top ring-4 ring-gold-500" loading="lazy" />
                 ) : (
-                  <div className="mx-auto flex h-40 w-40 items-center justify-center rounded-full bg-emerald-800 text-4xl font-extrabold text-white ring-4 ring-gold-500">
+                  <div className="mx-auto flex aspect-[3/4] w-40 items-center justify-center rounded-lg bg-emerald-800 text-4xl font-extrabold text-white ring-4 ring-gold-500">
                     {s.nama.charAt(0)}
                   </div>
                 )}
