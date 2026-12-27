@@ -37,10 +37,10 @@ export const metadata: Metadata = {
     'Pesantren Malang',
   ],
   authors: [{ name: 'Yayasan Darul Ilmi Sonokembang' }],
-  alternates: { canonical: '/' },
+  alternates: { canonical: `${SITE.domain}/` },
   openGraph: {
     type: 'website',
-    url: SITE.domain,
+    url: `${SITE.domain}/`,
     siteName: SITE.name,
     title: 'Yayasan Darul Ilmi Sonokembang',
     description:
@@ -57,10 +57,39 @@ export const metadata: Metadata = {
   icons: { icon: SITE.logoUrl, apple: SITE.logoUrl },
 };
 
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: SITE.name,
+  alternateName: SITE.shortName,
+  url: `${SITE.domain}/`,
+  logo: SITE.logoUrl,
+  foundingDate: String(SITE.foundedYear),
+  slogan: SITE.tagline,
+  identifier: {
+    '@type': 'PropertyValue',
+    name: 'SK Kemenkumham',
+    value: SITE.skKemenkumham,
+  },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Dusun Sonokembang RT 01 RW 04, Sepanjang',
+    addressLocality: 'Gondanglegi',
+    addressRegion: 'Kab. Malang',
+    postalCode: '65174',
+    addressCountry: 'ID',
+  },
+  sameAs: [SITE.social.youtube, SITE.social.instagram, SITE.social.tiktok, SITE.social.facebook],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
       <body className={`${jakarta.variable} ${amiri.variable} font-sans antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <Navbar />
         <main className="min-h-[60vh]">{children}</main>
         <Footer />

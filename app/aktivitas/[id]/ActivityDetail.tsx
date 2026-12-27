@@ -6,13 +6,21 @@ import { fetchActivityById, isSupabaseConfigured } from '@/lib/supabase';
 import type { Activity } from '@/lib/types';
 import { formatDate } from '@/components/ActivityCard';
 
-export function ActivityDetail({ id }: { id: string }) {
-  const [activity, setActivity] = useState<Activity | null>(null);
-  const [loaded, setLoaded] = useState(false);
+export function ActivityDetail({
+  id,
+  initialActivity,
+}: {
+  id: string;
+  initialActivity: Activity | null;
+}) {
+  // Data awal dari build supaya judul dan isi aktivitas ada di HTML awal;
+  // klien tetap menyegarkan data setelah halaman tampil.
+  const [activity, setActivity] = useState<Activity | null>(initialActivity);
+  const [loaded, setLoaded] = useState(initialActivity !== null);
 
   useEffect(() => {
     fetchActivityById(id).then((a) => {
-      setActivity(a);
+      if (a) setActivity(a);
       setLoaded(true);
     });
   }, [id]);
@@ -32,7 +40,7 @@ export function ActivityDetail({ id }: { id: string }) {
         <p className="mt-3 text-slate-600">
           {isSupabaseConfigured
             ? 'Aktivitas ini mungkin belum diterbitkan atau sudah dihapus.'
-            : 'Supabase belum dihubungkan, sehingga detail aktivitas belum dapat dimuat. Isi .env.local lalu build ulang.'}
+            : 'Aktivitas ini mungkin belum diterbitkan atau sudah dihapus.'}
         </p>
         <Link href="/aktivitas" className="mt-6 inline-block font-bold text-emerald-800 hover:underline">
           ← Kembali ke Daftar Aktivitas

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ydis.assarqowi.ponpes.id/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://ydis.assarqowi.ponpes.id/profil/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ydis.assarqowi.ponpes.id/program/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ydis.assarqowi.ponpes.id/unit/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ydis.assarqowi.ponpes.id/galeri/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ydis.assarqowi.ponpes.id/aktivitas/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ydis.assarqowi.ponpes.id/aktivitas/2/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ydis.assarqowi.ponpes.id/aktivitas/3/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ydis.assarqowi.ponpes.id/kontak-donasi/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ydis.assarqowi.ponpes.id/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ydis.assarqowi.ponpes.id/profil/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ydis.assarqowi.ponpes.id/program/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ydis.assarqowi.ponpes.id/unit/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ydis.assarqowi.ponpes.id/galeri/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ydis.assarqowi.ponpes.id/aktivitas/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ydis.assarqowi.ponpes.id/aktivitas/2/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ydis.assarqowi.ponpes.id/aktivitas/3/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ydis.assarqowi.ponpes.id/kontak-donasi/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
